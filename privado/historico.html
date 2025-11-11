@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/publico/estilo.css" />
+</head>
+<script>
+    async function carregarPacientes() {
+        try {
+            const resposta = await fetch("/pacientes");
+            const pacientes = await resposta.json();
+            console.warn(pacientes)
+            const tbody = document.querySelector("#tabelaPacientes tbody");
+            tbody.innerHTML = "";
+
+            pacientes.forEach(p => {
+                const tr = document.createElement("tr");
+                console.log(p.created_at)
+                tr.innerHTML = `
+            <td>${p.id}</td>
+            <td>${p.animal_name}</td>
+            <td>${p.animal_tipo}</td>
+            <td>${p.animal_idade}</td>
+            <td>${p.created_at}</td>
+          `;
+                tbody.appendChild(tr);
+            });
+        } catch (error) {
+            console.error("Erro ao carregar:", error);
+        }
+    }
+    carregarPacientes();
+</script>
+
+<body>
+    <a href="./area.html">
+        <h1>Área Administrativa</h1>
+    </a>
+    <hr />
+    <h2>Pacientes Cadastrados</h2>
+    <button onclick="carregarPacientes()">Atualizar Lista</button>
+
+    <table id="tabelaPacientes">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Idade</th>
+                <th>Data de Cadastro</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <form action="/logout" method="get">
+        <button type="submit">
+            Logout
+        </button>
+    </form>
+
+</body>
+
+</html>
